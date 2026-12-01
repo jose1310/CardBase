@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.fba.cardbase</groupId>
+    <artifactId>cardbase-parent</artifactId>
+    <version>1.0</version>
+  </parent>
+
+  <artifactId>cardbase-core</artifactId>
+  <packaging>jar</packaging>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.badlogicgames.gdx</groupId>
+      <artifactId>gdx</artifactId>
+      <version>${gdx.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.badlogicgames.gdx</groupId>
+      <artifactId>gdx-box2d</artifactId>
+      <version>${gdx.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- Gradle used srcDirs = ["src/"], not src/main/java -->
+    <sourceDirectory>src</sourceDirectory>
+    <resources>
+      <!-- Ship sources + CardBaseGame.gwt.xml inside the jar so the GWT module can compile them.
+           This replaces the Gradle "addSource" hack in html/build.gradle. -->
+      <resource>
+        <directory>src</directory>
+        <includes>
+          <include>**/*.java</include>
+          <include>**/*.gwt.xml</include>
+        </includes>
+      </resource>
+    </resources>
+  </build>
+</project>

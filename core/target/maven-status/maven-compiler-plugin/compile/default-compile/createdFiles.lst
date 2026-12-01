@@ -1,0 +1,7 @@
+com\fba\cardbase\CardBaseGame.class
+com\fba\cardboard\Stack.class
+com\fba\cardboard\Card.class
+com\fba\cardboard\CardComparator.class
+com\fba\cardbase\BoardScreen.class
+com\fba\cardboard\Card$1.class
+com\fba\cardboard\CardBoard.class
